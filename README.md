@@ -4,7 +4,8 @@
 
 # Evaluating AI Systems
 
-The companion repo for my AI evals course. Everything from the video is here, with exercises so you can follow along and make it stick.
+This is a fork of [Marina Wyss’s Evaluating AI Systems course repository](https://github.com/MarinaWyss/evaluating-ai-systems).
+It adds OpenRouter support and configures the Google Colab notebooks to load this fork.
 
 **📺 Watch the course on YouTube:** coming soon
 
