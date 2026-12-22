@@ -1,7 +1,7 @@
 """One small wrapper around LiteLLM, so the course works with any provider.
 
 Set ONE of these environment variables (or put it in a .env file):
-    OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY
+    OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY
 
 The bot picks a default model for whichever key it finds, and judges default to a
 stronger model from the same provider. To choose models yourself, set BEEFCAKE_MODEL
@@ -20,7 +20,6 @@ DEFAULT_MODELS = [
     ("OPENAI_API_KEY", "openai/gpt-6-luna"),  # gpt-4o-mini shuts down on January 14, 2027
     ("ANTHROPIC_API_KEY", "anthropic/claude-haiku-5-5"),
     ("GEMINI_API_KEY", "gemini/gemini-3.5-flash-lite"),
-    ("OPENROUTER_API_KEY", "openrouter/google/gemini-2.5-flash-lite"),
 ]
 # Default judge per provider: a stronger model than the bot's, because a model grading its own answers
 # tends to go easy on them (M5).
@@ -28,7 +27,6 @@ DEFAULT_JUDGE_MODELS = {
     "OPENAI_API_KEY": "openai/gpt-6-sol",
     "ANTHROPIC_API_KEY": "anthropic/claude-sonnet-5",
     "GEMINI_API_KEY": "gemini/gemini-3.8-flash",
-    "OPENROUTER_API_KEY": "openrouter/openai/gpt-5-mini",
 }
 
 
@@ -67,7 +65,7 @@ def get_model(role: str = "bot") -> str:
         if os.environ.get(key):
             return DEFAULT_JUDGE_MODELS[key] if role == "judge" else model
     raise NoAPIKeyError(
-        "No API key found. Set OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, or OPENROUTER_API_KEY "
+        "No API key found. Set OPENAI_API_KEY, ANTHROPIC_API_KEY, or GEMINI_API_KEY "
         "(see README). Most of the course runs on pre-generated data, so you can keep going without one."
     )
 

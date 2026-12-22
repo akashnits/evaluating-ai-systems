@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 NB_DIR = ROOT / "notebooks"
 sys.path.insert(0, str(ROOT))
 
-REPO_URL = "https://github.com/akashnits/evaluating-ai-systems"
+REPO_URL = "https://github.com/MarinaWyss/evaluating-ai-systems"
 
 SETUP = f'''# Setup: run this cell first. It works in Google Colab and on your own laptop.
 import os, sys
@@ -47,7 +47,7 @@ except ModuleNotFoundError:
 from beefcake import llm
 llm.load_colab_secrets()
 if llm.has_api_key():
-    print("API key found. Bot model:", llm.get_model(), "Judge model:", llm.get_model("judge"))
+    print("API key found. Bot model:", llm.get_model())
 else:
     print("No API key found, so this notebook runs in offline mode with pre-generated data.")'''
 
@@ -93,7 +93,7 @@ pastes them into the prompt, and asks the model to answer.
 Run the cells below and ask the bot a few questions. If an answer seems a little off, remember it.
 
 **API key:** in Colab, click the key icon on the left, add a secret named `OPENAI_API_KEY`,
-`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or `OPENROUTER_API_KEY`, and turn on notebook access. On your laptop, copy
+`ANTHROPIC_API_KEY`, or `GEMINI_API_KEY`, and turn on notebook access. On your laptop, copy
 `.env.example` to `.env` and fill in one key. No key? Everything still runs, and you'll see what
 the bot retrieves instead of its answer.
 """),
