@@ -49,16 +49,14 @@ BeefCake sells four products:
 Open any notebook in `notebooks/` in Colab. The first cell downloads the repo and installs what it needs.
 
 To add an API key, click the key icon in Colab's left sidebar, add a secret named `OPENAI_API_KEY`,
-`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or `OPENROUTER_API_KEY`, and switch on notebook access.
-
-For OpenRouter, enable only `OPENROUTER_API_KEY` for each notebook. The bot uses Gemini 2.5 Flash Lite and the judge uses GPT-5 Mini.
+`ANTHROPIC_API_KEY`, or `GEMINI_API_KEY`, and switch on notebook access.
 
 ### Option 2: your laptop
 
 You need Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/akashnits/evaluating-ai-systems.git
+git clone https://github.com/MarinaWyss/evaluating-ai-systems.git
 cd evaluating-ai-systems
 python3 -m venv .venv
 source .venv/bin/activate

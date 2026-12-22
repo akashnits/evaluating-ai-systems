@@ -148,21 +148,3 @@ def test_model_selection_follows_the_key(monkeypatch):
     assert llm.get_model("judge").startswith("anthropic/") and llm.get_model("judge") != llm.get_model()
     monkeypatch.setenv("BEEFCAKE_MODEL", "gemini/some-model")
     assert llm.get_model() == "gemini/some-model" and llm.get_model("judge") == "gemini/some-model"
-
-
-def test_openrouter_colab_secret(monkeypatch):
-    import sys
-    from types import SimpleNamespace
-    from beefcake import llm
-
-    for key, _ in llm.DEFAULT_MODELS:
-        monkeypatch.delenv(key, raising=False)
-    monkeypatch.delenv("BEEFCAKE_MODEL", raising=False)
-    monkeypatch.delenv("BEEFCAKE_JUDGE_MODEL", raising=False)
-    monkeypatch.setenv("OPENROUTER_API_KEY", "")
-    colab = SimpleNamespace(userdata={"OPENROUTER_API_KEY": "test"})
-    monkeypatch.setitem(sys.modules, "google.colab", colab)
-    llm.load_colab_secrets()
-    assert llm.has_api_key()
-    assert llm.get_model() == "openrouter/google/gemini-2.5-flash-lite"
-    assert llm.get_model("judge") == "openrouter/openai/gpt-5-mini"
